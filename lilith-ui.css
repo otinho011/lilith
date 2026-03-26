@@ -1,0 +1,811 @@
+/**
+ * Lilith Estética — UI clínica premium (vinho + bronze/champagne)
+ */
+:root {
+  --l-p: #5c2438;
+  --l-p2: #3d1826;
+  --l-p3: #72324a;
+  --l-g: #b8956a;
+  --l-g2: #d4bc8e;
+  --l-g3: #f0e4d4;
+  --l-bronze: #9a6b4a;
+  --l-t: #2a1e24;
+  --l-tc: #5c4e56;
+  --l-bg: #f6f1eb;
+  --l-pg: #ebe4db;
+  --l-w: #fdfcfa;
+  --l-r: 16px;
+  --l-sh: 0 6px 28px rgba(45, 24, 32, 0.09);
+  --l-sh2: 0 16px 48px rgba(45, 24, 32, 0.14);
+  --l-ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --l-safe: max(1.25rem, env(safe-area-inset-left));
+  --l-safe-r: max(1.25rem, env(safe-area-inset-right));
+  --l-line: rgba(184, 149, 106, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.lilith-page {
+  font-family: Outfit, system-ui, sans-serif;
+  color: var(--l-t);
+  line-height: 1.65;
+  background: var(--l-pg);
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+.lilith-page * { box-sizing: border-box; }
+
+.lilith-fd { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+.lilith-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  background: var(--l-w);
+  min-height: 100vh;
+  min-height: 100dvh;
+  box-shadow: 0 0 80px rgba(45, 24, 32, 0.07);
+}
+
+/* ——— Fundos escuros: texto sempre legível ——— */
+.lilith-hero,
+.lilith-surface-dark {
+  color: #fff;
+  --on-dark: rgba(255, 255, 255, 0.96);
+  --on-dark-muted: rgba(255, 253, 245, 0.88);
+  --on-dark-soft: rgba(255, 250, 235, 0.78);
+}
+
+.lilith-hero p,
+.lilith-hero h2,
+.lilith-surface-dark p,
+.lilith-surface-dark .lilith-fine,
+.lilith-surface-dark li {
+  color: var(--on-dark);
+}
+
+.lilith-surface-dark .lilith-muted {
+  color: var(--on-dark-muted) !important;
+}
+
+.lilith-surface-dark .lilith-soft {
+  color: var(--on-dark-soft) !important;
+}
+
+.lilith-surface-dark .lilith-strike {
+  color: rgba(255, 255, 255, 0.75) !important;
+  text-decoration: line-through;
+}
+
+.lilith-price-big {
+  font-size: clamp(2rem, 6vw, 2.75rem);
+  font-weight: 700;
+  color: var(--l-g3) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.02em;
+}
+
+/* ——— Header ——— */
+.lilith-hdr {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  padding: 0.75rem var(--l-safe);
+  padding-right: var(--l-safe-r);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--l-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.lilith-hdr img {
+  height: clamp(42px, 8vw, 52px);
+  width: auto;
+  transition: transform 0.25s var(--l-ease);
+}
+
+.lilith-hdr a:hover img { transform: scale(1.02); }
+
+.lilith-hdr a { text-decoration: none; }
+
+/* ——— Botões ——— */
+.lilith-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem 1.4rem;
+  min-height: 48px;
+  border-radius: var(--l-r);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.22s var(--l-ease), box-shadow 0.22s var(--l-ease);
+}
+
+.lilith-btn:focus-visible {
+  outline: 3px solid var(--l-g2);
+  outline-offset: 3px;
+}
+
+.lilith-btn-p {
+  background: linear-gradient(165deg, var(--l-g2) 0%, var(--l-g) 45%, var(--l-bronze) 100%);
+  color: #2a1810;
+  box-shadow: 0 4px 20px rgba(154, 107, 74, 0.28);
+}
+
+.lilith-btn-p:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(92, 36, 56, 0.18);
+}
+
+.lilith-btn-wa {
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.3);
+}
+
+.lilith-btn-wa:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+}
+
+.lilith-btn-block { width: 100%; max-width: 380px; }
+
+/* ——— Hero LP ——— */
+.lilith-hero {
+  padding: clamp(2.5rem, 8vw, 4rem) var(--l-safe) clamp(3rem, 7vw, 4.5rem);
+  padding-right: var(--l-safe-r);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 100% 80% at 100% 0%, rgba(114, 50, 74, 0.45) 0%, transparent 50%),
+    radial-gradient(ellipse 80% 60% at 0% 100%, rgba(61, 24, 38, 0.9) 0%, transparent 55%),
+    linear-gradient(160deg, var(--l-p2) 0%, var(--l-p) 42%, #4a1f30 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.lilith-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 45% at 50% -15%, rgba(212, 188, 142, 0.18), transparent 55%);
+  pointer-events: none;
+}
+
+.lilith-hero > * { position: relative; z-index: 1; }
+
+.lilith-hero h1 {
+  font-size: clamp(1.4rem, 4.5vw, 2.25rem);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  animation: lilith-fade-up 0.7s var(--l-ease) both;
+}
+
+.lilith-hero h2 {
+  font-size: clamp(0.92rem, 2.8vw, 1.12rem);
+  font-weight: 400;
+  max-width: 34rem;
+  margin: 0 auto 1.35rem;
+  animation: lilith-fade-up 0.7s 0.08s var(--l-ease) both;
+}
+
+@keyframes lilith-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.lilith-bullets {
+  text-align: left;
+  max-width: 22rem;
+  margin: 0 auto 1.5rem;
+  font-size: 0.92rem;
+}
+
+.lilith-bullets li {
+  list-style: none;
+  margin: 0.4rem 0;
+  padding-left: 1.15rem;
+  position: relative;
+}
+
+.lilith-bullets li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--l-g3);
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.lilith-badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--l-g3);
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  margin-bottom: 1rem;
+}
+
+.lilith-selo {
+  margin-top: 1.15rem;
+  font-size: 0.84rem;
+  color: var(--l-g3) !important;
+  font-weight: 500;
+}
+
+/* ——— Seções ——— */
+.lilith-sec {
+  padding: clamp(2.5rem, 6vw, 3.5rem) var(--l-safe);
+  padding-right: var(--l-safe-r);
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.lilith-sec-wide {
+  max-width: none;
+  background: var(--l-bg);
+}
+
+.lilith-sec-wide .lilith-in {
+  max-width: 44rem;
+  margin: 0 auto;
+}
+
+.lilith-sec h2 {
+  font-size: clamp(1.35rem, 3.5vw, 1.65rem);
+  color: var(--l-p);
+  text-align: center;
+  margin-bottom: 1.1rem;
+  padding-bottom: 0.65rem;
+  position: relative;
+}
+
+.lilith-sec h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--l-bronze), var(--l-g2), var(--l-g));
+  border-radius: 3px;
+}
+
+.lilith-sec > p,
+.lilith-in > p {
+  text-align: center;
+  color: var(--l-tc);
+  margin-bottom: 1rem;
+}
+
+/* Cards pacote / depoimentos */
+.lilith-pacote li {
+  list-style: none;
+  background: linear-gradient(135deg, var(--l-w) 0%, #faf8f5 100%);
+  margin-bottom: 0.75rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--l-r);
+  border: 1px solid rgba(184, 149, 106, 0.22);
+  border-left: 4px solid var(--l-bronze);
+  box-shadow: var(--l-sh);
+  transition: transform 0.25s var(--l-ease), box-shadow 0.25s var(--l-ease);
+}
+
+.lilith-pacote li:hover {
+  transform: translateX(4px);
+  box-shadow: var(--l-sh2);
+}
+
+.lilith-pacote strong {
+  display: block;
+  color: var(--l-p);
+  margin-bottom: 0.35rem;
+  font-size: 1.02rem;
+}
+
+.lilith-pacote span { color: var(--l-tc); font-size: 0.9rem; }
+
+.lilith-depo {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .lilith-depo { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+
+.lilith-depo > div {
+  padding: 1.2rem 1.25rem;
+  border-radius: var(--l-r);
+  background: var(--l-w);
+  border: 1px solid rgba(184, 149, 106, 0.18);
+  font-style: italic;
+  color: var(--l-tc);
+  font-size: 0.93rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.lilith-depo > div:hover {
+  border-color: rgba(154, 107, 74, 0.35);
+  box-shadow: var(--l-sh);
+}
+
+/* Caixa oferta escura */
+.lilith-surface-dark {
+  text-align: center;
+  padding: clamp(2rem, 5vw, 2.75rem) 1.5rem;
+  border-radius: calc(var(--l-r) + 4px);
+  max-width: 32rem;
+  margin: 0 auto;
+  background: linear-gradient(165deg, var(--l-p2) 0%, var(--l-p) 55%, #2d121c 100%);
+  box-shadow: var(--l-sh2);
+  border: 1px solid rgba(212, 188, 142, 0.25);
+}
+
+.lilith-surface-dark h2,
+.lilith-surface-dark h3 {
+  color: #fff !important;
+  border: none !important;
+  padding: 0 !important;
+  margin-bottom: 0.85rem !important;
+}
+
+.lilith-surface-dark h2::after { display: none !important; }
+
+/* CTA final */
+.lilith-cta-fin {
+  padding: clamp(2.5rem, 6vw, 3.5rem) var(--l-safe);
+  text-align: center;
+  background: linear-gradient(180deg, var(--l-bg) 0%, #e8e0d6 100%);
+}
+
+.lilith-cta-fin h2 { color: var(--l-p); margin-bottom: 1rem; }
+
+.lilith-cta-fin p {
+  max-width: 32rem;
+  margin: 0 auto 1.35rem;
+  color: var(--l-tc);
+}
+
+.lilith-foot {
+  text-align: center;
+  padding: 1.5rem var(--l-safe);
+  font-size: 0.86rem;
+  color: var(--l-tc);
+}
+
+.lilith-foot a {
+  color: var(--l-p);
+  font-weight: 500;
+  text-decoration: none;
+  margin: 0 0.35rem;
+}
+
+.lilith-foot a:hover { text-decoration: underline; }
+
+/* Lista dor */
+.lilith-lista-dor {
+  list-style: none;
+  margin: 1rem 0;
+}
+
+.lilith-lista-dor li {
+  padding: 0.55rem 0 0.55rem 1.2rem;
+  border-bottom: 1px solid var(--l-line);
+  position: relative;
+  color: var(--l-tc);
+  text-align: left;
+}
+
+.lilith-lista-dor li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--l-g);
+  font-weight: bold;
+}
+
+.lilith-benef li {
+  list-style: none;
+  padding: 0.38rem 0 0.38rem 1.35rem;
+  position: relative;
+  color: var(--l-tc);
+  text-align: left;
+}
+
+.lilith-benef li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--l-g);
+  font-weight: 700;
+}
+
+.lilith-auth ul {
+  list-style: none;
+  max-width: 26rem;
+  margin: 1rem auto;
+}
+
+.lilith-auth li {
+  padding: 0.38rem 0 0.38rem 1.2rem;
+  position: relative;
+  color: var(--l-tc);
+  text-align: left;
+}
+
+.lilith-auth li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--l-g);
+}
+
+/* Pill preço no hero (ofertas criolipólise) */
+.lilith-pill-price {
+  display: inline-block;
+  font-size: clamp(1.5rem, 4vw, 1.85rem);
+  font-weight: 700;
+  color: var(--l-p2);
+  background: linear-gradient(145deg, #fff9f2, var(--l-g3) 40%, var(--l-g2));
+  padding: 0.5rem 1.25rem;
+  border-radius: 999px;
+  margin-bottom: 0.85rem;
+  border: 1px solid rgba(154, 107, 74, 0.2);
+  box-shadow: 0 6px 24px rgba(45, 24, 32, 0.12);
+}
+
+/* Homev2 / grids */
+.lilith-grid-3 {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+@media (min-width: 700px) {
+  .lilith-grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+.lilith-grid-2 {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 62rem;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .lilith-grid-2 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.lilith-mcard {
+  background: var(--l-w);
+  border-radius: var(--l-r);
+  padding: 1.5rem;
+  border: 1px solid rgba(92, 36, 56, 0.08);
+  box-shadow: var(--l-sh);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.28s var(--l-ease), box-shadow 0.28s var(--l-ease);
+}
+.lilith-mcard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--l-sh2);
+}
+.lilith-mcard h3 {
+  color: var(--l-p);
+  font-size: 1.2rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 2px solid var(--l-bronze);
+}
+.lilith-mcard ul {
+  list-style: none;
+  color: var(--l-tc);
+  font-size: 0.88rem;
+  flex: 1;
+  margin-bottom: 0.85rem;
+}
+.lilith-mcard ul li {
+  padding: 0.22rem 0 0.22rem 0.85rem;
+  position: relative;
+}
+.lilith-mcard ul li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--l-g);
+  font-weight: bold;
+}
+.lilith-mcard .preco {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--l-p);
+  margin-bottom: 0.65rem;
+}
+.lilith-mcard .lilith-btn { width: 100%; font-size: 0.78rem; padding: 0.72rem 1rem; }
+.lilith-mcard .lilith-btn + .lilith-btn { margin-top: 0.45rem; }
+
+.lilith-home-hero {
+  padding: clamp(2.75rem, 8vw, 4rem) var(--l-safe);
+  text-align: center;
+  background:
+    radial-gradient(ellipse 85% 55% at 12% 18%, rgba(212, 188, 142, 0.14) 0%, transparent 52%),
+    radial-gradient(ellipse 65% 45% at 88% 75%, rgba(92, 36, 56, 0.4) 0%, transparent 48%),
+    linear-gradient(162deg, var(--l-p2), var(--l-p) 50%, #3d1826);
+  color: #fff;
+  margin: 0;
+}
+/* Evita faixa branca: margin-top do 1º h2 colapsava para fora da seção (fundo do wrap) */
+.lilith-home-hero + .lilith-sec-home {
+  margin-top: 0;
+}
+.lilith-sec-home > h2:first-child {
+  margin-top: 0;
+}
+.lilith-home-hero h1 {
+  font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+  margin-bottom: 0.85rem;
+  line-height: 1.2;
+}
+.lilith-home-hero p {
+  max-width: 36rem;
+  margin: 0 auto 0.85rem;
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 1.02rem;
+}
+.lilith-home-hero .n {
+  color: var(--l-g3);
+  font-weight: 600;
+  margin: 1.1rem auto;
+  display: block;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0 0.5rem;
+}
+
+/* Mobile */
+@media (max-width: 767.98px) {
+  html:has(.lilith-page) {
+    overflow-x: hidden;
+  }
+  .lilith-page {
+    overflow-x: hidden;
+  }
+  .lilith-wrap {
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+  }
+
+  /* ——— Nova home (homev2): 1ª tela = tela inteira, sem faixa branca ——— */
+  html:has(.lilith-page-home),
+  html:has(.lilith-page-offer),
+  .lilith-page-home,
+  .lilith-page-offer {
+    background: var(--l-p2);
+  }
+  .lilith-page-home,
+  .lilith-page-offer {
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .lilith-page-home .lilith-wrap,
+  .lilith-page-offer .lilith-wrap {
+    background: transparent;
+    box-shadow: none;
+  }
+  .lilith-page-home .lilith-hdr,
+  .lilith-page-offer .lilith-hdr {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 100%;
+    z-index: 300;
+    padding-top: max(0.55rem, env(safe-area-inset-top));
+    padding-bottom: 0.65rem;
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+    background: rgba(20, 9, 14, 0.88);
+    backdrop-filter: saturate(150%) blur(14px);
+    -webkit-backdrop-filter: saturate(150%) blur(14px);
+    border-bottom: 1px solid rgba(212, 188, 142, 0.14);
+  }
+  .lilith-page-home .lilith-home-hero {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    min-height: 100svh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+    padding-top: calc(4.35rem + env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+  }
+  .lilith-page-home .lilith-home-hero h1 {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+    padding: 0 0.25rem;
+    margin-top: 0;
+    margin-bottom: 0.7rem;
+  }
+  .lilith-page-home .lilith-home-hero p {
+    font-size: 0.97rem;
+    padding: 0 0.35rem;
+    margin-bottom: 0.6rem;
+  }
+  .lilith-page-home .lilith-home-hero .n {
+    margin-top: 0.5rem;
+    margin-bottom: 0.95rem;
+  }
+  .lilith-page-home .lilith-home-hero .lilith-btn {
+    margin-top: 0.2rem;
+    flex-shrink: 0;
+  }
+  /* Seção seguinte colada, fundo creme (BFC = sem margem vazando pro “buraco”) */
+  .lilith-page-home .lilith-home-hero + .lilith-sec-home {
+    margin-top: 0 !important;
+    padding-top: clamp(2.25rem, 6vw, 3.25rem) !important;
+    display: flow-root;
+    position: relative;
+    z-index: 2;
+    background: var(--l-bg);
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+  }
+  .lilith-page-home .lilith-sec-home:not(.alt):not(#ofertas) {
+    background: var(--l-w);
+  }
+  .lilith-page-home #ofertas {
+    background: var(--l-bg);
+  }
+  .lilith-page-home .lilith-foot,
+  .lilith-page-offer .lilith-foot {
+    background: var(--l-w);
+    margin: 0;
+    padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+  }
+
+  /* Ofertas / LPs: hero = tela cheia (mesmo padrão da homev2) */
+  .lilith-page-offer .lilith-hero {
+    position: relative;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    min-height: 100svh;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+    padding-top: calc(4.35rem + env(safe-area-inset-top, 0px));
+    padding-bottom: max(1.75rem, env(safe-area-inset-bottom));
+  }
+  .lilith-page-offer .lilith-hero h1 {
+    margin-top: 0;
+    margin-bottom: 0.35rem;
+  }
+  .lilith-page-offer .lilith-hero h2 {
+    margin-bottom: 0.5rem;
+    font-size: clamp(0.92rem, 3.4vw, 1.05rem);
+    line-height: 1.45;
+  }
+  .lilith-page-offer .lilith-hero .lilith-bullets {
+    margin: 0.35rem 0 0.5rem;
+  }
+  .lilith-page-offer .lilith-hero .lilith-btn-block {
+    margin-top: 0.35rem;
+    flex-shrink: 0;
+  }
+  .lilith-page-offer .lilith-hero .lilith-selo {
+    margin-top: 0.65rem;
+    margin-bottom: 0;
+  }
+  .lilith-page-offer .lilith-hero + .lilith-sec {
+    margin-top: 0 !important;
+    padding-top: clamp(2.25rem, 6vw, 3.25rem) !important;
+    display: flow-root;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.12);
+  }
+  .lilith-page-offer .lilith-hero + .lilith-sec.lilith-sec-wide {
+    background: var(--l-bg);
+  }
+  .lilith-page-offer .lilith-hero + .lilith-sec:not(.lilith-sec-wide) {
+    background: var(--l-w);
+  }
+  .lilith-page-offer .lilith-sec:not(.lilith-sec-wide) {
+    background: var(--l-w);
+  }
+  .lilith-page-offer .lilith-sec-wide {
+    background: var(--l-bg);
+  }
+
+  /* Hero em outras páginas lilith (se existir sem .lilith-page-home) */
+  .lilith-page:not(.lilith-page-home):not(.lilith-page-offer) .lilith-home-hero {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100vw;
+    max-width: 100vw;
+    box-sizing: border-box;
+    padding-left: max(1.15rem, env(safe-area-inset-left));
+    padding-right: max(1.15rem, env(safe-area-inset-right));
+    padding-top: clamp(1.75rem, 7vw, 2.75rem);
+    padding-bottom: clamp(2.25rem, 9vw, 3.25rem);
+    min-height: min(72dvh, 620px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .lilith-page-home .lilith-wrap,
+  .lilith-page-offer .lilith-wrap {
+    background: var(--l-w);
+  }
+  .lilith-page-home .lilith-hdr,
+  .lilith-page-offer .lilith-hdr {
+    position: sticky;
+    top: 0;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--l-line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .lilith-page-home .lilith-home-hero {
+    min-height: 0;
+    padding-top: clamp(2.75rem, 8vw, 4rem);
+    padding-bottom: clamp(2.75rem, 8vw, 4rem);
+  }
+  .lilith-page-offer .lilith-hero {
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 0;
+    padding-top: clamp(2.5rem, 8vw, 4rem);
+    padding-bottom: clamp(3rem, 7vw, 4.5rem);
+  }
+  .lilith-page-home .lilith-home-hero + .lilith-sec-home,
+  .lilith-page-offer .lilith-hero + .lilith-sec {
+    box-shadow: none;
+  }
+}

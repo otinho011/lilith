@@ -1,0 +1,14 @@
+# Dependências (se rodar npm no futuro)
+node_modules/
+
+# Ambiente / segredos
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+*.log
+
+# Cursor / IDE
+.cursor/

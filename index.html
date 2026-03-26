@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lilith Estética Personalizada — Remodelação Corporal e Estética Avançada | São Paulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <style>
+    :root {
+      /* Clínica premium: vinho + bronze/champagne (alinhado ao lilith-ui) */
+      --cor-primaria: #5c2438;
+      --cor-primaria-escura: #3d1826;
+      --cor-primaria-suave: #72324a;
+      --cor-dourado: #b8956a;
+      --cor-dourado-claro: #d4bc8e;
+      --cor-dourado-escuro: #9a6b4a;
+      --cor-texto: #2a1e24;
+      --cor-texto-claro: #5c4e56;
+      --cor-fundo-claro: #f6f1eb;
+      --cor-fundo-pagina: #ebe4db;
+      --cor-branco: #fdfcfa;
+      --sombra: 0 8px 32px rgba(45, 24, 32, 0.1);
+      --sombra-cards: 0 6px 24px rgba(45, 24, 32, 0.07);
+      --raio: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      color: var(--cor-texto);
+      line-height: 1.6;
+      font-weight: 400;
+      background: var(--cor-fundo-pagina);
+    }
+    .site-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--cor-branco);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px rgba(61, 44, 41, 0.06);
+    }
+    @media (min-width: 1280px) {
+      body { padding: 0; }
+      .site-wrapper { box-shadow: 0 0 40px rgba(61, 44, 41, 0.08); }
+    }
+    .font-display { font-family: 'Cormorant Garamond', serif; }
+    main { padding-bottom: 5rem; }
+    @media (min-width: 768px) { main { padding-bottom: 0; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 0.875rem 1.75rem; border-radius: var(--raio);
+      font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 0.95rem;
+      text-decoration: none; transition: transform 0.2s, box-shadow 0.2s; border: none; cursor: pointer;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: var(--sombra); }
+    .btn-primario { background: linear-gradient(145deg, #e8d4bc 0%, var(--cor-dourado-claro) 35%, var(--cor-dourado) 100%); color: #2d121c; font-weight: 600; box-shadow: 0 4px 18px rgba(154, 107, 74, 0.22); }
+    .btn-whatsapp { background: #25d366; color: #fff; }
+    .btn-secundario { background: var(--cor-branco); color: var(--cor-primaria); border: 2px solid var(--cor-dourado); }
+    .btn-secundario:hover { border-color: var(--cor-dourado-escuro); color: var(--cor-primaria-escura); }
+    .btn-escuro { background: var(--cor-primaria); color: var(--cor-dourado-claro); }
+    .btn-escuro:hover { background: var(--cor-primaria-suave); color: var(--cor-dourado); }
+
+
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.6rem, 3.8vw, 2.1rem); color: var(--cor-primaria); text-align: center; margin-bottom: 0.75rem; }
+    .section-intro { text-align: center; max-width: 600px; margin: 0 auto 2rem; color: var(--cor-texto-claro); font-size: 1rem; line-height: 1.65; }
+
+    .section { padding: 4rem 1.5rem; }
+    .section-alt { background: var(--cor-fundo-claro); }
+    .section-white { background: var(--cor-branco); }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 1rem; }
+
+    .cards-grid { display: grid; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 960px) { .cards-grid { grid-template-columns: repeat(4, 1fr); } }
+    .card {
+      background: var(--cor-branco);
+      border-radius: var(--raio);
+      padding: 1.75rem;
+      box-shadow: var(--sombra-cards);
+      border: 1px solid rgba(184, 149, 106, 0.2);
+      display: flex; flex-direction: column;
+    }
+    .card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; color: var(--cor-primaria); margin-bottom: 0.6rem; border-bottom: 2px solid var(--cor-dourado); padding-bottom: 0.4rem; display: inline-block; }
+    .card p { color: var(--cor-texto-claro); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1; }
+    .card .btn { align-self: flex-start; }
+
+    .protocolos-grid { display: grid; gap: 1.5rem; margin: 2rem 0; }
+    @media (min-width: 768px) { .protocolos-grid { grid-template-columns: repeat(3, 1fr); } }
+    .protocolo-card {
+      background: var(--cor-branco);
+      border-radius: var(--raio);
+      padding: 1.75rem;
+      box-shadow: var(--sombra-cards);
+      border: 1px solid rgba(92, 36, 56, 0.1);
+      border-left: 4px solid var(--cor-dourado-escuro);
+    }
+    .protocolo-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--cor-primaria); margin-bottom: 0.75rem; }
+    .protocolo-card ul { padding-left: 1.25rem; font-size: 0.9rem; color: var(--cor-texto-claro); }
+    .protocolo-card ul li { margin-bottom: 0.35rem; }
+    .protocolo-card p { font-size: 0.9rem; color: var(--cor-texto-claro); margin-top: 0.5rem; }
+    .section .btn-center { text-align: center; margin-top: 1rem; }
+
+    .list-section .lista { display: grid; gap: 0.5rem; margin: 1rem 0 1.5rem; }
+    .list-section .lista li { list-style: none; padding-left: 1.5rem; position: relative; color: var(--cor-texto-claro); }
+    .list-section .lista li::before { content: '•'; position: absolute; left: 0; color: var(--cor-dourado-escuro); }
+    .list-section p { color: var(--cor-texto-claro); margin-bottom: 1rem; max-width: 600px; }
+    .list-section .btn { margin-top: 0.5rem; }
+
+    .about-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+    .about-inner p { margin-bottom: 1rem; color: var(--cor-texto-claro); }
+    .about-inner .diferenciais { text-align: left; display: inline-block; margin: 1rem 0 1.5rem; padding-left: 1.5rem; }
+    .about-inner .diferenciais li { margin-bottom: 0.4rem; list-style: none; }
+    .about-inner .diferenciais li::before { content: '✔ '; color: var(--cor-dourado-escuro); }
+
+    .depoimentos-grid { display: grid; gap: 1.5rem; margin-top: 2rem; }
+    @media (min-width: 768px) { .depoimentos-grid { grid-template-columns: repeat(3, 1fr); } }
+    .depoimento {
+      background: var(--cor-branco);
+      border-radius: var(--raio);
+      padding: 1.5rem;
+      box-shadow: var(--sombra-cards);
+      font-style: italic;
+      color: var(--cor-texto-claro);
+      border: 1px solid rgba(184, 149, 106, 0.22);
+      border-left: 4px solid var(--cor-dourado-escuro);
+    }
+
+    .cta-section {
+      padding: 4rem 1.5rem;
+      background: linear-gradient(168deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 52%, #2d121c 100%);
+      color: var(--cor-branco);
+      text-align: center;
+    }
+    .cta-section h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.4rem, 3.2vw, 1.9rem); margin-bottom: 0.75rem; color: var(--cor-branco); }
+    .cta-section p { opacity: 0.92; max-width: 480px; margin: 0 auto 1.5rem; font-size: 1rem; }
+    .cta-section .ctas { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; }
+    .cta-section .btn-whatsapp { margin-left: 0.5rem; }
+
+    .location-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+    .location-inner .endereco { font-size: 1.1rem; font-weight: 500; color: var(--cor-primaria); margin: 0.5rem 0 1rem; }
+    .location-inner p { color: var(--cor-texto-claro); margin-bottom: 0.75rem; }
+    .map-wrap { margin-top: 1.5rem; border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 16/10; background: var(--cor-fundo-claro); }
+    .map-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .footer {
+      background: linear-gradient(180deg, var(--cor-primaria-escura) 0%, #2d121c 100%);
+      color: var(--cor-dourado-claro);
+      padding: 3rem 1.5rem 2rem;
+      font-size: 0.9rem;
+    }
+    .footer-inner { max-width: 1040px; margin: 0 auto; padding: 0 1rem; }
+    .footer-grid { display: grid; gap: 2rem; margin-bottom: 2rem; }
+    @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
+    .footer h4 { font-family: 'Cormorant Garamond', serif; font-size: 1.15rem; margin-bottom: 0.75rem; color: var(--cor-dourado); }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 0.4rem; }
+    .footer a { color: inherit; text-decoration: none; }
+    .footer a:hover { color: var(--cor-dourado); }
+    .footer-bottom { text-align: center; padding-top: 1.5rem; border-top: 1px solid rgba(212, 188, 142, 0.22); opacity: 0.9; font-size: 0.85rem; }
+
+    .mobile-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--cor-primaria);
+      color: var(--cor-dourado-claro);
+      padding: 0.75rem 1rem;
+      display: flex; justify-content: space-around; align-items: center;
+      z-index: 100; font-size: 0.85rem;
+      border-top: 1px solid rgba(212, 188, 142, 0.28);
+    }
+    .mobile-bar a { color: inherit; text-decoration: none; }
+    .mobile-bar a:hover { color: var(--cor-dourado); }
+    @media (min-width: 768px) { .mobile-bar { display: none; } }
+
+    /* Header fixo – centralizado */
+    .header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: var(--cor-branco);
+      box-shadow: 0 2px 12px rgba(61, 44, 41, 0.06);
+      z-index: 200;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .header-inner {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .header-logo {
+      height: 48px;
+      width: auto;
+      max-width: 160px;
+      object-fit: contain;
+      display: block;
+    }
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    @media (min-width: 900px) { .header-nav { display: flex; } }
+    .header-nav a {
+      color: var(--cor-texto);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .header-nav a:hover { color: var(--cor-primaria); }
+    .header-ctas {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .header-ctas .btn { padding: 0.6rem 1.1rem; font-size: 0.85rem; white-space: nowrap; }
+    @media (max-width: 899px) {
+      .header-ctas .btn:first-child { display: none; }
+    }
+
+    .hero-wrap {
+      min-height: 78vh;
+      padding-top: 70px;
+      background:
+        radial-gradient(ellipse 90% 60% at 15% 20%, rgba(212, 188, 142, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 50% at 85% 80%, rgba(114, 50, 74, 0.35) 0%, transparent 45%),
+        linear-gradient(165deg, var(--cor-primaria-escura) 0%, var(--cor-primaria) 50%, #3d1826 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding-bottom: 3rem;
+    }
+    @media (min-width: 900px) { .hero-wrap { padding: 100px 2rem 4rem; } }
+    .hero-content {
+      padding: 2rem 1.5rem;
+      color: var(--cor-branco);
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .hero-content h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.5rem, 4vw, 2.35rem);
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      line-height: 1.25;
+      color: var(--cor-branco);
+      text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+    }
+    .hero-content .subheadline {
+      font-size: clamp(0.9rem, 2vw, 1.05rem);
+      color: var(--cor-dourado-claro);
+      margin-bottom: 1.25rem;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-content .beneficios {
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+      text-align: left;
+      display: inline-block;
+    }
+    .hero-content .beneficios li { margin-bottom: 0.35rem; list-style: none; }
+    .hero-content .beneficios li::before { content: '• '; color: var(--cor-dourado); }
+    .hero-content .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
+    .hero-content .ctas .btn { min-width: 180px; }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-wrap { animation: lilithHeroIn 0.85s ease-out both; }
+      @keyframes lilithHeroIn { from { opacity: 0.92; filter: brightness(0.95); } to { opacity: 1; filter: brightness(1); } }
+    }
+    .section { scroll-margin-top: 80px; }
+    .btn:focus-visible { outline: 3px solid var(--cor-dourado-claro); outline-offset: 3px; }
+    .card, .protocolo-card, .depoimento {
+      transition: transform 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.28s;
+    }
+    @media (hover: hover) {
+      .card:hover, .protocolo-card:hover, .depoimento:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 14px 36px rgba(61, 44, 41, 0.12);
+      }
+    }
+    .header { transition: box-shadow 0.25s; }
+    .footer a:focus-visible, .header-nav a:focus-visible { outline: 2px solid var(--cor-dourado); outline-offset: 2px; border-radius: 4px; }
+    .cta-section p { color: rgba(255,255,255,0.95); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+    const { createElement: e } = React;
+    const whatsapp = 'https://wa.me/5511999999999';
+    const mapsUrl = 'https://www.google.com/maps/search/Rua+das+Perobas+225+S%C3%A3o+Paulo+SP';
+
+    const Header = () => e('header', { className: 'header' },
+      e('div', { className: 'header-inner' },
+        e('a', { href: '#', onClick: ev => { ev.preventDefault(); document.querySelector('.hero-wrap').scrollIntoView({ behavior: 'smooth' }); } },
+          e('img', { src: 'logo.png', alt: 'Lilith Estética Personalizada', className: 'header-logo' })
+        ),
+        e('nav', { className: 'header-nav' },
+          e('a', { href: '#facial' }, 'FACIAL'),
+          e('a', { href: '#corporal' }, 'CORPORAL'),
+          e('a', { href: '#protocolos' }, 'PROTOCOLOS'),
+          e('a', { href: '#sobre' }, 'SOBRE'),
+          e('a', { href: '#localizacao' }, 'UNIDADES')
+        ),
+        e('div', { className: 'header-ctas' },
+          e('a', { href: whatsapp, className: 'btn btn-primario', target: '_blank', rel: 'noopener noreferrer' }, 'AGENDE SUA AVALIAÇÃO'),
+          e('a', { href: whatsapp, className: 'btn btn-whatsapp', target: '_blank', rel: 'noopener noreferrer' }, 'FALAR NO WHATSAPP')
+        )
+      )
+    );
+
+    const HeroSection = () => e('section', { className: 'hero-wrap' },
+      e('div', { className: 'hero-content' },
+        e('h1', { className: 'font-display' }, 'Clínica Especialista em Remodelação Corporal e Estética Avançada'),
+        e('p', { className: 'subheadline' }, 'Protocolos personalizados para redução de gordura, harmonização corporal e rejuvenescimento facial em São Paulo.'),
+        e('ul', { className: 'beneficios' },
+          e('li', null, 'Criolipólise avançada'),
+          e('li', null, 'Harmonização de glúteos'),
+          e('li', null, 'Botox e procedimentos faciais'),
+          e('li', null, 'Protocolos completos de remodelação corporal')
+        ),
+        e('div', { className: 'ctas' },
+          e('a', { href: whatsapp, className: 'btn btn-primario', target: '_blank', rel: 'noopener noreferrer' }, 'AGENDAR AVALIAÇÃO'),
+          e('a', { href: whatsapp, className: 'btn btn-whatsapp', target: '_blank', rel: 'noopener noreferrer' }, 'FALAR NO WHATSAPP')
+        )
+      )
+    );
+
+    const procedimentosData = [
+      { title: 'Criolipólise', desc: 'Redução de gordura localizada com tecnologia de congelamento de gordura.', cta: 'SAIBA MAIS' },
+      { title: 'Botox', desc: 'Suavização de linhas de expressão e rejuvenescimento facial.', cta: 'SAIBA MAIS' },
+      { title: 'Harmonização de Glúteos', desc: 'Protocolo para melhorar contorno, projeção e firmeza do glúteo.', cta: 'SAIBA MAIS' },
+      { title: 'Bioestimulador de Colágeno', desc: 'Estimulação natural da produção de colágeno para firmeza da pele.', cta: 'SAIBA MAIS' }
+    ];
+
+    const SecaoProcedimentos = () => e('section', { className: 'section section-alt', id: 'procedimentos' },
+      e('div', { className: 'container' },
+        e('h2', { className: 'section-title font-display' }, 'Procedimentos Mais Procurados'),
+        e('div', { className: 'cards-grid' },
+          ...procedimentosData.map(s => e('div', { key: s.title, className: 'card' },
+            e('h3', { className: 'font-display' }, s.title),
+            e('p', null, s.desc),
+            e('a', { href: whatsapp, className: 'btn btn-escuro', target: '_blank', rel: 'noopener noreferrer' }, s.cta)
+          ))
+        )
+      )
+    );
+
+    const protocolosData = [
+      { title: 'Crio Turbo', items: ['10 crios', '5 enzimas', '2 lipo sem corte', 'consulta nutricional', 'auriculoterapia'] },
+      { title: 'Crio 360°', items: ['criolipólise abdômen + costas', 'enzimas', 'lipo sem corte', 'detox corporal'] },
+      { title: 'Crioexposição', desc: 'Protocolo avançado de congelamento de gordura com acompanhamento nutricional.', items: [] }
+    ];
+
+    const SecaoProtocolos = () => e('section', { className: 'section section-white', id: 'protocolos' },
+      e('div', { className: 'container' },
+        e('h2', { className: 'section-title font-display' }, 'Protocolos Completos de Remodelação Corporal'),
+        e('p', { className: 'section-intro' }, 'Na Lilith Estética desenvolvemos protocolos completos que combinam diferentes tecnologias para potencializar os resultados e promover uma remodelação corporal mais eficiente.'),
+        e('div', { className: 'protocolos-grid' },
+          ...protocolosData.map(p => e('div', { key: p.title, className: 'protocolo-card' },
+            e('h3', { className: 'font-display' }, p.title),
+            p.items.length ? e('ul', null, ...p.items.map(i => e('li', { key: i }, i))) : null,
+            p.desc ? e('p', null, p.desc) : null
+          ))
+        ),
+        e('div', { className: 'btn-center' },
+          e('a', { href: whatsapp + '?text=' + encodeURIComponent('Olá! Quero agendar remodelação corporal — protocolos completos da Lilith.'), className: 'btn btn-whatsapp', target: '_blank', rel: 'noopener noreferrer' }, 'AGENDAR REMODELAÇÃO')
+        )
+      )
+    );
+
+    const SecaoCorporal = () => e('section', { className: 'section section-alt', id: 'corporal' },
+      e('div', { className: 'container' },
+        e('h2', { className: 'section-title font-display' }, 'Tratamentos Corporais'),
+        e('div', { className: 'list-section' },
+          e('ul', { className: 'lista' },
+            e('li', null, 'Criolipólise'),
+            e('li', null, 'Redução de gordura localizada'),
+            e('li', null, 'Tratamento de celulite'),
+            e('li', null, 'Tratamento de flacidez'),
+            e('li', null, 'Remodelação corporal'),
+            e('li', null, 'Protocolos para papada')
+          ),
+          e('p', null, 'Tratamentos desenvolvidos para melhorar contorno corporal, reduzir gordura localizada e promover uma silhueta mais harmoniosa.'),
+          e('a', { href: whatsapp, className: 'btn btn-escuro', target: '_blank', rel: 'noopener noreferrer' }, 'VER TRATAMENTOS CORPORAIS')
+        )
+      )
+    );
+
+    const SecaoFacial = () => e('section', { className: 'section section-white', id: 'facial' },
+      e('div', { className: 'container' },
+        e('h2', { className: 'section-title font-display' }, 'Procedimentos Faciais'),
+        e('div', { className: 'list-section' },
+          e('ul', { className: 'lista' },
+            e('li', null, 'Botox'),
+            e('li', null, 'Preenchimento labial'),
+            e('li', null, 'Bioestimulador de colágeno'),
+            e('li', null, 'Harmonização facial')
+          ),
+          e('p', null, 'Procedimentos estéticos faciais que valorizam a beleza natural e ajudam a suavizar sinais do envelhecimento.'),
+          e('a', { href: whatsapp, className: 'btn btn-escuro', target: '_blank', rel: 'noopener noreferrer' }, 'VER PROCEDIMENTOS FACIAIS')
+        )
+      )
+    );
+
+    const SecaoSobre = () => e('section', { className: 'section section-alt', id: 'sobre' },
+      e('div', { className: 'container' },
+        e('div', { className: 'about-inner' },
+          e('h2', { className: 'section-title font-display' }, 'Especialistas em Remodelação Corporal'),
+          e('p', null, 'A Lilith Estética Personalizada é uma clínica especializada em protocolos de remodelação corporal e estética avançada.'),
+          e('p', null, 'Com equipamentos modernos e profissionais especializados, nosso objetivo é oferecer tratamentos seguros e eficazes para quem deseja melhorar o contorno corporal, reduzir gordura localizada e valorizar a beleza natural.'),
+          e('ul', { className: 'diferenciais' },
+            e('li', null, 'mais de 5 anos de atuação'),
+            e('li', null, 'mais de 5.000 pacientes atendidas'),
+            e('li', null, 'protocolos personalizados'),
+            e('li', null, 'equipamentos profissionais')
+          ),
+          e('p', null, 'Localização estratégica em São Paulo, próxima ao metrô Jabaquara.'),
+          e('a', { href: whatsapp, className: 'btn btn-escuro', target: '_blank', rel: 'noopener noreferrer' }, 'CONHECER A CLÍNICA')
+        )
+      )
+    );
+
+    const depoimentos = [
+      'Meu abdômen reduziu bastante depois do protocolo de criolipólise.',
+      'O atendimento é excelente e os resultados realmente aparecem.',
+      'Melhor investimento que fiz no meu corpo.'
+    ];
+
+    const SecaoDepoimentos = () => e('section', { className: 'section section-white', id: 'depoimentos' },
+      e('div', { className: 'container' },
+        e('h2', { className: 'section-title font-display' }, 'Veja Experiências de Quem Já Fez'),
+        e('div', { className: 'depoimentos-grid' },
+          ...depoimentos.map((txt, i) => e('div', { key: i, className: 'depoimento' }, '“', txt, '"'))
+        )
+      )
+    );
+
+    const SecaoCTAAvaliacao = () => e('section', { className: 'cta-section', id: 'agendar' },
+      e('h2', { className: 'font-display' }, 'Agende Sua Avaliação'),
+      e('p', null, 'Se você deseja melhorar o contorno corporal ou realizar procedimentos estéticos com segurança, agende uma avaliação com nossa equipe.'),
+      e('div', { className: 'ctas' },
+        e('a', { href: whatsapp, className: 'btn btn-primario', target: '_blank', rel: 'noopener noreferrer' }, 'AGENDAR AVALIAÇÃO'),
+        e('a', { href: whatsapp, className: 'btn btn-whatsapp', target: '_blank', rel: 'noopener noreferrer' }, 'FALAR NO WHATSAPP')
+      )
+    );
+
+    const SecaoLocalizacao = () => e('section', { className: 'section section-alt', id: 'localizacao' },
+      e('div', { className: 'container' },
+        e('div', { className: 'location-inner' },
+          e('h2', { className: 'section-title font-display' }, 'Onde Estamos'),
+          e('p', { className: 'endereco' }, 'Rua das Perobas, 225 — São Paulo – SP'),
+          e('div', { className: 'map-wrap' },
+            e('iframe', { src: 'https://www.google.com/maps?q=Rua+das+Perobas+225+S%C3%A3o+Paulo+SP&output=embed', title: 'Localização Lilith Estética', loading: 'lazy' })
+          ),
+          e('a', { href: mapsUrl, className: 'btn btn-escuro', target: '_blank', rel: 'noopener noreferrer', style: { marginTop: '1rem' } }, 'COMO CHEGAR')
+        )
+      )
+    );
+
+    const Footer = () => e('footer', { className: 'footer' },
+      e('div', { className: 'footer-inner' },
+        e('div', { className: 'footer-grid' },
+          e('div', null,
+            e('h4', null, 'Institucional'),
+            e('ul', null,
+              e('li', null, e('a', { href: '#sobre' }, 'Sobre a clínica')),
+              e('li', null, e('a', { href: '#procedimentos' }, 'Procedimentos')),
+              e('li', null, e('a', { href: '#agendar' }, 'Contato'))
+            )
+          ),
+          e('div', null,
+            e('h4', null, 'Procedimentos'),
+            e('ul', null,
+              e('li', null, e('a', { href: '#procedimentos' }, 'Criolipólise')),
+              e('li', null, e('a', { href: '#procedimentos' }, 'Botox')),
+              e('li', null, e('a', { href: '#procedimentos' }, 'Harmonização de glúteos')),
+              e('li', null, e('a', { href: '#procedimentos' }, 'Bioestimuladores'))
+            )
+          ),
+          e('div', null,
+            e('h4', null, 'Contato'),
+            e('ul', null,
+              e('li', null, e('a', { href: whatsapp, target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp')),
+              e('li', null, e('a', { href: 'https://instagram.com', target: '_blank', rel: 'noopener noreferrer' }, 'Instagram')),
+              e('li', null, e('a', { href: mapsUrl, target: '_blank', rel: 'noopener noreferrer' }, 'Endereço'))
+            )
+          )
+        ),
+        e('div', { className: 'footer-bottom' },
+          e('p', null, 'Lilith Estética Personalizada — São Paulo, SP · ', e('a', { href: 'homev2/' }, 'Nova versão do site'))
+        )
+      )
+    );
+
+    const MobileBottomBar = () => e('div', { className: 'mobile-bar' },
+      e('a', { href: '#', onClick: ev => { ev.preventDefault(); document.querySelector('.hero-wrap').scrollIntoView({ behavior: 'smooth' }); } }, 'Início'),
+      e('a', { href: '#procedimentos' }, 'Procedimentos'),
+      e('a', { href: whatsapp, target: '_blank', rel: 'noopener noreferrer' }, 'WhatsApp')
+    );
+
+    const Index = () => e('div', { className: 'site-wrapper' },
+      e('main', { className: 'scroll-smooth pb-20 md:pb-0' },
+        e(Header),
+        e(HeroSection),
+        e(SecaoProcedimentos),
+      e(SecaoProtocolos),
+      e(SecaoCorporal),
+      e(SecaoFacial),
+      e(SecaoSobre),
+      e(SecaoDepoimentos),
+      e(SecaoCTAAvaliacao),
+        e(SecaoLocalizacao),
+        e(Footer),
+        e(MobileBottomBar)
+      )
+    );
+
+    const root = ReactDOM.createRoot(document.getElementById('root'));
+    root.render(e(Index));
+  </script>
+</body>
+</html>
